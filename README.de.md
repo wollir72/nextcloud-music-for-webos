@@ -4,6 +4,10 @@
 
 Ein unabhängiger MP3-Player für LG Smart-TVs mit Zugriff auf die eigene Nextcloud-Musiksammlung über HTTPS und WebDAV. Kein zusätzlicher Serverdienst erforderlich.
 
+## Screenshot
+
+![Nextcloud Music auf dem LG G5](screenshots/player.jpg)
+
 ## Installation
 
 Voraussetzungen: LG-TV mit Developer Mode, webOS CLI (für den Paketbau) oder webOS Dev Manager (für die Installation), eine erreichbare Nextcloud mit vertrauenswürdigem HTTPS-Zertifikat.

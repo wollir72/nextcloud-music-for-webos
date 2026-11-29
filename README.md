@@ -6,6 +6,10 @@ An independent music player for LG Smart TVs, using your own Nextcloud music lib
 
 [Deutsche Anleitung](README.de.md)
 
+## Screenshot
+
+![Nextcloud Music on LG G5](screenshots/player.jpg)
+
 ## Features
 
 - Browse folders, albums, artists and tracks, with local search and alphabet filters.
@@ -33,7 +37,7 @@ Clone or obtain this project's source, then run the following from the repositor
 ares-package .
 ```
 
-Install the resulting `de.rosiak.nextcloudmusic_0.5.0_all.ipk` using webOS Dev Manager on a TV with Developer Mode enabled. The QR login modules are bundled; no separate Gallery project is required. A prebuilt public release package has not yet been published.
+Install the resulting `de.rosiak.nextcloudmusic_0.5.0_all.ipk` using webOS Dev Manager on a TV with Developer Mode enabled. The QR login modules are bundled; no separate Gallery project is required. A prebuilt IPK package is available on the [Releases page](../../releases/latest).
 
 For details on Developer Mode, see [LG's webOS TV developer documentation](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app).
 
