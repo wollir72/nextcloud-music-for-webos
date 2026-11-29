@@ -1,0 +1,12 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+require('../js/collections.js');
+const C=globalThis.MusicCollections;
+const scope='https://example.org/files/user/Music/';
+const a=scope+'a.mp3', b=scope+'b.mp3', c=scope+'c.mp3';
+test('favorites toggle by type',()=>{const d=C.empty();assert.equal(C.toggle(d,'tracks',a),true);assert.equal(C.toggle(d,'tracks',a),false);C.toggle(d,'albums','Album');C.toggle(d,'artists','Artist');assert.deepEqual(d.albums,['Album']);assert.deepEqual(d.artists,['Artist']);});
+test('playlist order, duplicates, rename and deletion',()=>{const d=C.empty(),id=C.create(d,'Metal');assert.equal(C.add(d,id,[a,b,a,c],scope),3);C.move(d,id,c,-1);assert.deepEqual(d.lists[0].tracks,[a,c,b]);C.remove(d,id,a);C.rename(d,id,'Live');assert.deepEqual(d.lists[0].tracks,[c,b]);assert.equal(d.lists[0].name,'Live');C.deleteList(d,id);assert.equal(d.lists.length,0);});
+test('playlist names must be nonempty and unique',()=>{const d=C.empty();assert.throws(()=>C.create(d,'  '));C.create(d,'Metal');assert.throws(()=>C.create(d,'metal'));});
+test('history is most recent first and unique',()=>{const d=C.empty();C.record(d,a,scope);C.record(d,b,scope);C.record(d,a,scope);assert.deepEqual(d.history,[a,b]);for(let i=0;i<110;i++)C.record(d,scope+i+'.mp3',scope);assert.equal(d.history.length,100);});
+test('scope boundaries and unresolved references',()=>{const d=C.empty(),id=C.create(d,'Mix');C.add(d,id,[a,'https://other.org/a.mp3',scope+'x.mp3?key=123'],scope);assert.deepEqual(d.lists[0].tracks,[a]);assert.deepEqual(C.resolve([b,a],[{href:a}]),[{href:a}]);});
+test('persistent collections remain isolated by music root',()=>{const old=globalThis.localStorage;const map=new Map();globalThis.localStorage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};try{const d=C.empty();C.toggle(d,'tracks',a);C.save(scope,d);assert.deepEqual(C.load(scope).tracks,[a]);assert.deepEqual(C.load(scope+'Other/').tracks,[]);C.clear(scope);assert.deepEqual(C.load(scope).tracks,[]);}finally{globalThis.localStorage=old;}});

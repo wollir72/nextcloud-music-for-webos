@@ -1,0 +1,12 @@
+{
+    "id": "de.rosiak.nextcloudmusic",
+    "version": "0.5.0",
+    "vendor": "Private Project",
+    "type": "web",
+    "main": "index.html",
+    "title": "Nextcloud Music",
+    "icon": "icon.png",
+    "largeIcon": "largeicon.png",
+    "resolution": "1920x1080",
+    "requiredACG": []
+}
