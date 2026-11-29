@@ -1,0 +1,15 @@
+{
+  "id": "de.rosiak.nextcloudmusic",
+  "version": "0.5.0",
+  "type": "web",
+  "title": "Nextcloud Music",
+  "appDescription": "Music player for Nextcloud libraries",
+  "iconUri": "https://raw.githubusercontent.com/wollir72/nextcloud-music-for-webos/main/largeicon.png",
+  "sourceUrl": "https://github.com/wollir72/nextcloud-music-for-webos",
+  "rootRequired": false,
+  "ipkUrl": "https://github.com/wollir72/nextcloud-music-for-webos/releases/download/v0.5.0/de.rosiak.nextcloudmusic_0.5.0_all.ipk",
+  "ipkHash": {
+    "sha256": "40ffd75e0b74fdf5cc60a1fa7f88f1eb319a9508a3cffae4b83a81e1cfe8eb08"
+  },
+  "ipkSize": 50086
+}
